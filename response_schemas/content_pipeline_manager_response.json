@@ -1,0 +1,104 @@
+{
+  "agent_name": "Content Pipeline Manager",
+  "agent_id": "699881a5cbf2112bbf46886d",
+  "description": "Coordinates SEO research and content writing workflow; routes the content brief to sub-agents and aggregates the final optimized content output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "seo_research": {
+      "keywords": [
+        {
+          "keyword": "string",
+          "volume": "string",
+          "difficulty": "string",
+          "relevance": "string"
+        }
+      ],
+      "competitor_insights": [
+        {
+          "competitor": "string",
+          "content_type": "string",
+          "key_topics": "string"
+        }
+      ],
+      "recommended_structure": {
+        "title_tag": "string",
+        "meta_description": "string",
+        "headings": [
+          "string"
+        ],
+        "content_length": "string"
+      },
+      "trending_topics": [
+        "string"
+      ],
+      "seo_score": "string"
+    },
+    "content": {
+      "title": "string",
+      "meta_description": "string",
+      "body": "string",
+      "content_type": "string",
+      "word_count": "string",
+      "keywords_used": [
+        "string"
+      ],
+      "readability_score": "string",
+      "seo_score": "string",
+      "suggestions": [
+        "string"
+      ]
+    },
+    "overall_seo_score": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "seo_research": {
+      "keywords": [
+        {
+          "keyword": "sample string",
+          "volume": "sample string",
+          "difficulty": "sample string",
+          "relevance": "sample string"
+        }
+      ],
+      "competitor_insights": [
+        {
+          "competitor": "sample string",
+          "content_type": "sample string",
+          "key_topics": "sample string"
+        }
+      ],
+      "recommended_structure": {
+        "title_tag": "sample string",
+        "meta_description": "sample string",
+        "headings": [
+          "sample string"
+        ],
+        "content_length": "sample string"
+      },
+      "trending_topics": [
+        "sample string"
+      ],
+      "seo_score": "sample string"
+    },
+    "content": {
+      "title": "sample string",
+      "meta_description": "sample string",
+      "body": "sample string",
+      "content_type": "sample string",
+      "word_count": "sample string",
+      "keywords_used": [
+        "sample string"
+      ],
+      "readability_score": "sample string",
+      "seo_score": "sample string",
+      "suggestions": [
+        "sample string"
+      ]
+    },
+    "overall_seo_score": "sample string",
+    "summary": "sample string"
+  }
+}

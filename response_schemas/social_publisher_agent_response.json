@@ -1,0 +1,30 @@
+{
+  "agent_name": "Social Publisher Agent",
+  "agent_id": "699881cd4f3283889d70ac58",
+  "description": "Publishes approved content and graphics to Twitter; formats posts appropriately for the platform with hashtags and mentions",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "platform": "string",
+    "post_text": "string",
+    "post_url": "string",
+    "status": "string",
+    "hashtags": [
+      "string"
+    ],
+    "character_count": "string",
+    "published_at": "string"
+  },
+  "example_response": {
+    "platform": "sample string",
+    "post_text": "sample string",
+    "post_url": "sample string",
+    "status": "sample string",
+    "hashtags": [
+      "sample string"
+    ],
+    "character_count": "sample string",
+    "published_at": "sample string"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Marketing Command Center",
+  "description": "A comprehensive marketing workflow with SEO research, content writing, graphics generation, and social publishing capabilities",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Content Pipeline Manager",
+      "nodeCategory": "agent",
+      "agent_id": "699881a5cbf2112bbf46886d",
+      "agent_type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        {
+          "id": "699881903ff32fa8502dc194",
+          "name": "SEO Research Agent"
+        },
+        {
+          "id": "69988190db26c2e21b10f4af",
+          "name": "Content Writer Agent"
+        }
+      ]
+    },
+    {
+      "id": "seo_agent",
+      "type": "Agent",
+      "label": "SEO Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699881903ff32fa8502dc194",
+      "agent_type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    {
+      "id": "writer_agent",
+      "type": "Agent",
+      "label": "Content Writer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69988190db26c2e21b10f4af",
+      "agent_type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "graphics_agent",
+      "type": "Agent",
+      "label": "Graphics Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699881bc1b41f953752f21d5",
+      "agent_type": "independent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "image_output_config": {
+        "model": "dall-e-3"
+      }
+    },
+    {
+      "id": "social_agent",
+      "type": "Agent",
+      "label": "Social Publisher Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699881cd4f3283889d70ac58",
+      "agent_type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["TWITTER_CREATION_OF_A_POST", "TWITTER_USER_LOOKUP_ME"]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "seo_agent" },
+    { "source": "manager_agent", "target": "writer_agent" },
+    { "source": "input_node", "target": "graphics_agent" },
+    { "source": "input_node", "target": "social_agent" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "graphics_agent", "target": "output_node" },
+    { "source": "social_agent", "target": "output_node" }
+  ]
+}

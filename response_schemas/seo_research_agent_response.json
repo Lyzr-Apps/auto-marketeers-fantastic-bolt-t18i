@@ -1,0 +1,62 @@
+{
+  "agent_name": "SEO Research Agent",
+  "agent_id": "699881903ff32fa8502dc194",
+  "description": "Performs keyword research, analyzes competitor content, identifies trending topics, and provides SEO recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "keywords": [
+      {
+        "keyword": "string",
+        "volume": "string",
+        "difficulty": "string",
+        "relevance": "string"
+      }
+    ],
+    "competitor_insights": [
+      {
+        "competitor": "string",
+        "content_type": "string",
+        "key_topics": "string"
+      }
+    ],
+    "recommended_structure": {
+      "title_tag": "string",
+      "meta_description": "string",
+      "headings": ["string"],
+      "content_length": "string"
+    },
+    "trending_topics": ["string"],
+    "seo_score": "string"
+  },
+  "example_response": {
+    "keywords": [
+      {
+        "keyword": "content marketing strategy",
+        "volume": "12,000/mo",
+        "difficulty": "Medium",
+        "relevance": "High"
+      }
+    ],
+    "competitor_insights": [
+      {
+        "competitor": "HubSpot",
+        "content_type": "Long-form blog post",
+        "key_topics": "Content marketing frameworks, ROI measurement"
+      }
+    ],
+    "recommended_structure": {
+      "title_tag": "Content Marketing Strategy: Complete Guide for 2026",
+      "meta_description": "Learn how to build a winning content marketing strategy with our step-by-step guide.",
+      "headings": [
+        "What is Content Marketing?",
+        "Building Your Strategy",
+        "Measuring Success"
+      ],
+      "content_length": "2500-3000 words"
+    },
+    "trending_topics": ["AI-powered content", "Video-first strategies"],
+    "seo_score": "85"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "agent_name": "Graphics Generator Agent",
+  "agent_id": "699881bc1b41f953752f21d5",
+  "description": "Creates marketing visuals including social media banners, blog hero images, infographics, and promotional graphics based on content context and brand guidelines",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "description": "string",
+    "style": "string",
+    "prompt_used": "string",
+    "alt_text": "string"
+  },
+  "example_response": {
+    "description": "sample string",
+    "style": "sample string",
+    "prompt_used": "sample string",
+    "alt_text": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

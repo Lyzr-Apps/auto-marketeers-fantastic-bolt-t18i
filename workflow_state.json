@@ -1,0 +1,93 @@
+{
+  "app_name": "Marketing Command Center",
+  "created_at": "2026-02-20",
+  "agents": {
+    "seo_research_agent": {
+      "agent_id": "699881903ff32fa8502dc194",
+      "name": "SEO Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent_manager": "699881a5cbf2112bbf46886d",
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/seo_research_agent_response.json"
+    },
+    "content_writer_agent": {
+      "agent_id": "69988190db26c2e21b10f4af",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "parent_manager": "699881a5cbf2112bbf46886d",
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/content_writer_agent_response.json"
+    },
+    "content_pipeline_manager": {
+      "agent_id": "699881a5cbf2112bbf46886d",
+      "name": "Content Pipeline Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "agent_id": "699881903ff32fa8502dc194",
+          "name": "SEO Research Agent"
+        },
+        {
+          "agent_id": "69988190db26c2e21b10f4af",
+          "name": "Content Writer Agent"
+        }
+      ],
+      "capabilities": ["text"],
+      "trigger": "Generate Content on Content Studio",
+      "response_schema_file": "response_schemas/content_pipeline_manager_response.json"
+    },
+    "graphics_generator_agent": {
+      "agent_id": "699881bc1b41f953752f21d5",
+      "name": "Graphics Generator Agent",
+      "type": "independent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "capabilities": ["image"],
+      "image_output_config": {
+        "model": "dall-e-3"
+      },
+      "trigger": "Generate Graphics on Graphics Studio",
+      "response_schema_file": "response_schemas/graphics_generator_agent_response.json"
+    },
+    "social_publisher_agent": {
+      "agent_id": "699881cd4f3283889d70ac58",
+      "name": "Social Publisher Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": ["text", "twitter"],
+      "tool_configs": [
+        {
+          "tool_name": "twitter",
+          "tool_source": "composio",
+          "action_names": ["TWITTER_CREATION_OF_A_POST", "TWITTER_USER_LOOKUP_ME"]
+        }
+      ],
+      "trigger": "Publish to Twitter on Review & Publish screen",
+      "response_schema_file": "response_schemas/social_publisher_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "699881903ff32fa8502dc194",
+    "69988190db26c2e21b10f4af",
+    "699881a5cbf2112bbf46886d",
+    "699881bc1b41f953752f21d5",
+    "699881cd4f3283889d70ac58"
+  ]
+}

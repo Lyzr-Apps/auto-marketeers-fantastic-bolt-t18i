@@ -1,0 +1,30 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "69988190db26c2e21b10f4af",
+  "description": "Produces SEO-optimized blog posts, articles, social media copy, and video scripts",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "title": "string",
+    "meta_description": "string",
+    "content": "string",
+    "content_type": "string",
+    "word_count": "string",
+    "keywords_used": ["string"],
+    "readability_score": "string",
+    "seo_score": "string",
+    "suggestions": ["string"]
+  },
+  "example_response": {
+    "title": "Content Marketing Strategy: The Complete Guide for 2026",
+    "meta_description": "Discover proven content marketing strategies to boost engagement and drive conversions in 2026.",
+    "content": "## Introduction\n\nContent marketing continues to evolve...",
+    "content_type": "blog_post",
+    "word_count": "2800",
+    "keywords_used": ["content marketing", "content strategy", "digital marketing"],
+    "readability_score": "72 (Flesch-Kincaid)",
+    "seo_score": "88",
+    "suggestions": ["Add more internal links", "Include a FAQ section"]
+  }
+}
